@@ -1,0 +1,51 @@
+# Basic security settings for LobbyChat
+
+# Protect sensitive files
+<Files ~ "\.(json|txt)$">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Allow access only to specific files needed for functionality
+<Files "users.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "messages.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "reports.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "spam_protection.json">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "cleanup_log.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "last_cleanup.txt">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Prevent directory listing
+Options -Indexes
+
+# Default charset
+AddDefaultCharset UTF-8
+
+# Protect against XSS attacks
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header always append X-Frame-Options SAMEORIGIN
+    Header set X-Content-Type-Options nosniff
+</IfModule>
